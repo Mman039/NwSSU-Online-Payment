@@ -1567,7 +1567,7 @@ app.patch(
         if (!["approved", "rejected"].includes(status)) {
             return res.status(400).json({ error: "Status must be approved or rejected." });
         }
-        const note = typeof req.body.note === "string"
+        const note = typeof req.body?.note === "string"
             ? req.body.note.trim().slice(0, 2000)
             : null;
 
@@ -1738,21 +1738,26 @@ app.patch(
     authenticate,
     allowRoles("admin"),
     asyncRoute(async (req, res) => {
-        if (!["verified", "discrepancy"].includes(req.body?.status)) {
-            return res.status(400).json({ error: "Status must be verified or discrepancy." });
+        if (!["pending", "verified", "discrepancy"].includes(req.body?.status)) {
+            return res.status(400).json({
+                error: "Status must be pending, verified, or discrepancy."
+            });
         }
         const note = typeof req.body.note === "string"
             ? req.body.note.trim().slice(0, 2000)
             : null;
         const result = await pool.query(
             `UPDATE cash_advances
-             SET status = $1, verification_note = $2, verified_by = $3, verified_at = NOW()
-             WHERE id = $4 AND status = 'pending'
+             SET status = $1,
+                 verification_note = CASE WHEN $1 = 'pending' THEN NULL ELSE $2 END,
+                 verified_by = CASE WHEN $1 = 'pending' THEN NULL ELSE $3 END,
+                 verified_at = CASE WHEN $1 = 'pending' THEN NULL ELSE NOW() END
+             WHERE id = $4
              RETURNING id`,
             [req.body.status, note, req.user.id, req.params.advanceId]
         );
         if (!result.rowCount) {
-            return res.status(409).json({ error: "This return is no longer pending." });
+            return res.status(404).json({ error: "Cash advance return not found." });
         }
         return res.json({ success: true });
     })

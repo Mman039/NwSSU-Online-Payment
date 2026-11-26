@@ -156,15 +156,34 @@ async function loadCashAdvances() {
         });
 
         const statusCell = document.createElement("td");
-        const badge = document.createElement("span");
-        const label = statusLabel(advance.status);
-        badge.className = "status " + label.className;
-        badge.textContent = advance.status === "verified"
-            ? "Verified"
-            : advance.status === "discrepancy"
-                ? "With Discrepancy"
-                : "Pending Verification";
-        statusCell.appendChild(badge);
+        const statusSelect = document.createElement("select");
+        statusSelect.setAttribute("aria-label", "Status for cash advance " + advance.id);
+        [
+            ["pending", "Pending Verification"],
+            ["verified", "Verified"],
+            ["discrepancy", "With Discrepancy"]
+        ].forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            statusSelect.appendChild(option);
+        });
+        statusSelect.value = advance.status;
+
+        const saveStatusButton = document.createElement("button");
+        saveStatusButton.type = "button";
+        saveStatusButton.className = "view-button";
+        saveStatusButton.textContent = "Save";
+        saveStatusButton.disabled = true;
+        statusSelect.addEventListener("change", () => {
+            saveStatusButton.disabled = statusSelect.value === advance.status;
+        });
+        saveStatusButton.addEventListener("click", async () => {
+            saveStatusButton.disabled = true;
+            const saved = await updateCashAdvance(advance.id, statusSelect.value);
+            if (!saved) saveStatusButton.disabled = false;
+        });
+        statusCell.append(statusSelect, saveStatusButton);
         row.appendChild(statusCell);
 
         const proofCell = document.createElement("td");
@@ -172,25 +191,6 @@ async function loadCashAdvances() {
             advance.documents,
             "/api/cash-advances/" + encodeURIComponent(advance.id) + "/documents"
         ));
-        if (advance.status === "pending") {
-            const verifyButton = document.createElement("button");
-            verifyButton.type = "button";
-            verifyButton.className = "view-button";
-            verifyButton.textContent = "Verify";
-            verifyButton.style.margin = "4px";
-            verifyButton.addEventListener("click", () =>
-                updateCashAdvance(advance.id, "verified")
-            );
-            const discrepancyButton = document.createElement("button");
-            discrepancyButton.type = "button";
-            discrepancyButton.className = "view-button";
-            discrepancyButton.textContent = "Flag";
-            discrepancyButton.style.margin = "4px";
-            discrepancyButton.addEventListener("click", () =>
-                updateCashAdvance(advance.id, "discrepancy")
-            );
-            proofCell.append(verifyButton, discrepancyButton);
-        }
         row.appendChild(proofCell);
         tableBody.appendChild(row);
     });
@@ -205,8 +205,10 @@ async function updateCashAdvance(advanceId, status) {
         });
         await loadCashAdvances();
         await loadNotifications();
+        return true;
     } catch (error) {
         window.alert(error.message);
+        return false;
     }
 }
 
