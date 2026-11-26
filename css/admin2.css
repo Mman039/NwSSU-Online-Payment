@@ -1,4 +1,6 @@
 
+/* Styles the second administrator's claim dashboard, including its tables,
+   status labels, confirmation dialog, and layout on smaller screens. */
 :root {
     --navy: #000000;
     --green: #168044;

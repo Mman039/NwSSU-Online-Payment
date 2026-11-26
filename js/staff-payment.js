@@ -1,10 +1,12 @@
+// Shows the staff order summary and requests a GCash-only Xendit invoice.
+// On success it sends the browser to the secure Xendit checkout page.
 document.addEventListener("DOMContentLoaded", function() {
-
     const itemsContainer = document.getElementById("orderItems");
     const totalElement = document.getElementById("orderTotal");
     const qrAmount = document.getElementById("qrAmount");
-    const confirmPaymentBtn = document.getElementById("confirmPayment");
-
+    const checkoutButton = document.getElementById("confirmPayment");
+    const paymentError = document.getElementById("paymentError");
+    const qrContainer = document.getElementById("gcashQR");
     const items = PaymentStore.getItems();
 
     if (items.length === 0) {
@@ -12,21 +14,19 @@ document.addEventListener("DOMContentLoaded", function() {
         return;
     }
 
-    // Calculate and display the order total
-    let total = 0;
+    const total = items.reduce(function(sum, item) {
+        return sum + item.price * item.quantity;
+    }, 0);
 
     items.forEach(function(item) {
-        const subtotal = item.price * item.quantity;
-        total += subtotal;
-
         const row = document.createElement("div");
         row.className = "order-item";
 
         const name = document.createElement("span");
-        name.textContent = item.name + " \u00d7 " + item.quantity;
+        name.textContent = item.name + " × " + item.quantity;
 
         const price = document.createElement("span");
-        price.textContent = PaymentStore.formatPrice(subtotal);
+        price.textContent = PaymentStore.formatPrice(item.price * item.quantity);
 
         row.append(name, price);
         itemsContainer.appendChild(row);
@@ -34,61 +34,35 @@ document.addEventListener("DOMContentLoaded", function() {
 
     totalElement.textContent = PaymentStore.formatPrice(total);
     qrAmount.textContent = PaymentStore.formatPrice(total);
+    qrContainer.textContent = "Continue to secure Xendit checkout to pay with GCash.";
 
-    // Generate a non-payment demonstration QR code
-    const qrContainer = document.getElementById("gcashQR");
-
-    if (typeof QRCode !== "undefined") {
-        qrContainer.innerHTML = "";
-
-        new QRCode(qrContainer, {
-            text: "NWSSU DEMO ONLY - NOT A REAL PAYMENT QR CODE",
-            width: 200,
-            height: 200,
-            correctLevel: QRCode.CorrectLevel.H
-        });
-    } else {
-        qrContainer.textContent = "Demo QR unavailable. Check your internet connection.";
+    if (new URLSearchParams(window.location.search).has("cancelled")) {
+        paymentError.textContent = "Checkout was cancelled. Your cart is still available.";
+        paymentError.hidden = false;
     }
 
-    // Handle Confirm Payment button click
-    confirmPaymentBtn.addEventListener("click", function(event) {
+    checkoutButton.addEventListener("click", async function(event) {
         event.preventDefault();
+        if (checkoutButton.getAttribute("aria-disabled") === "true") return;
+        checkoutButton.setAttribute("aria-disabled", "true");
+        checkoutButton.textContent = "Connecting to Xendit...";
+        paymentError.hidden = true;
 
-        const now = new Date();
-
-        const receipt = {
-            transactionId: "NW-" + now.getTime(),
-            username: sessionStorage.getItem("staffUsername") || "Staff",
-            date: now.toISOString(),
-            paymentMethod: "GCash",
-            status: "Pending Verification",
-            items: items.map(function(item) {
-                return {
-                    id: item.id,
-                    name: item.name,
-                    price: item.price,
-                    quantity: item.quantity,
-                    claimOffice: item.claimOffice || "Confirm with the appropriate university office"
-                };
-            }),
-            total: total
-        };
-
-        const transactions = JSON.parse(
-            sessionStorage.getItem("staffTransactions") || "[]"
-        );
-
-        transactions.push(receipt);
-
-        sessionStorage.setItem("staffTransactions", JSON.stringify(transactions));
-        sessionStorage.setItem("staffPaymentReceipt", JSON.stringify(receipt));
-        sessionStorage.setItem("staffSelectedReceiptId", receipt.transactionId);
-
-        // Clear the staff cart after successful submission
-        PaymentStore.saveCart([]);
-
-        window.location.href = "staff-receipt.html";
+        try {
+            const result = await Api.request("/api/checkout-sessions", {
+                method: "POST",
+                body: {
+                    items: items.map(function(item) {
+                        return { id: item.id, quantity: item.quantity };
+                    })
+                }
+            });
+            window.location.assign(result.checkoutUrl);
+        } catch (error) {
+            paymentError.textContent = error.message;
+            paymentError.hidden = false;
+            checkoutButton.removeAttribute("aria-disabled");
+            checkoutButton.textContent = "Pay with GCash";
+        }
     });
-
 });

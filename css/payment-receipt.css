@@ -1,4 +1,6 @@
 
+/* Styles student and staff receipts, including payment status, item details,
+   receipt numbers, print layout, and narrow-screen presentation. */
 :root {
     --navy: #163D70;
     --green: #168044;

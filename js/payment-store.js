@@ -1,3 +1,5 @@
+// Stores student cart choices in this browser and provides display helpers.
+// The server checks product prices again before creating a real payment.
 (function() {
 
     const products = [

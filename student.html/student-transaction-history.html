@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<!-- Student transaction history page. The history script loads purchases
+     for the signed-in student and shows their current payment statuses. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,7 +67,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="transactionHistoryBody">
 
                         <!-- TRANSACTION 4 -->
 
@@ -188,6 +190,9 @@
         © 2026 Northwest Samar State University | Online Payment System
     </footer>
 
+    <script src="../js/api-client.js"></script>
+    <script src="../js/payment-store.js"></script>
+    <script src="../js/transaction-history.js"></script>
     <script src="../js/student-session.js"></script>
 
 </body>

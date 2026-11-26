@@ -1,4 +1,6 @@
 
+// Connects the administrator page to the server's transaction, notification,
+// budget-request, and cash-advance data, then updates the matching page sections.
 document.addEventListener("DOMContentLoaded", function () {
 
     // GET ELEMENTS
@@ -68,12 +70,11 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const rows = table.querySelectorAll("tbody tr");
-
         function filterRows() {
 
             const searchValue = searchInput.value.toLowerCase().trim();
             const selectedStatus = filterSelect.value;
+            const rows = table.querySelectorAll("tbody tr");
 
             let visibleCount = 0;
 
@@ -109,6 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         searchInput.addEventListener("input", filterRows);
         filterSelect.addEventListener("change", filterRows);
+        document.addEventListener("transaction-data-updated", filterRows);
 
     }
 

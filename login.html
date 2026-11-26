@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Sign-in page for student, staff, and administrator accounts. The login
+     script sends credentials to the server and handles the response. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,11 +38,11 @@
             <!-- Login Form -->
             <form id="loginForm">
 
-                <label for="username">Username</label>
+                <label for="username">Student ID or employee ID</label>
                 <input
                     type="text"
                     id="username"
-                    placeholder="Enter your username"
+                    placeholder="Enter your student or employee ID"
                     required
                 >
 
@@ -49,6 +51,7 @@
                     type="password"
                     id="password"
                     placeholder="Enter your password"
+                    required
                 >
 
                 <button type="submit" class="primary-button">
@@ -75,6 +78,7 @@
     </footer>
 
     <!-- JavaScript -->
+    <script src="js/api-client.js"></script>
     <script src="js/login.js"></script>
 
 </body>

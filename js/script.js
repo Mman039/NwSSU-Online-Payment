@@ -1,3 +1,5 @@
+// Controls the simple welcome-page panels and buttons. This code only changes
+// what the visitor sees; login and protected data are handled by the server.
 // Get the pages
 const homePage = document.getElementById("homePage");
 const loginPage = document.getElementById("loginPage");
@@ -74,7 +76,7 @@ loginForm.addEventListener("submit", function(event) {
         return;
     }
 
-    // Demo role detection
+    // Legacy local landing-page script; authentication is handled by login.html.
     if (username.toLowerCase().startsWith("admin")) {
         dashboardTitle.textContent = "Administrator Dashboard";
         dashboardWelcome.textContent = "Welcome, " + username + "!";

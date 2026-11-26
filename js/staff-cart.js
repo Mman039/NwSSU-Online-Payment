@@ -1,3 +1,5 @@
+// Displays the staff cart, updates quantities and totals, and opens the
+// payment page when the staff member chooses to continue.
 document.addEventListener("DOMContentLoaded", function() {
 
     const cartList = document.getElementById("cartList");

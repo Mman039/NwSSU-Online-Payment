@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<!-- Student checkout review page. It shows the order and starts a
+     GCash-only Xendit invoice through the server. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,7 +38,7 @@
 
         <h1>GCash Payment</h1>
         <p class="subtitle">
-            Scan the QR code and pay the exact amount of your order.
+            Pay securely through Xendit using GCash.
         </p>
 
         <!-- Order Summary -->
@@ -59,16 +61,15 @@
             <h2>Scan to Pay</h2>
 
             <div class="demo-warning">
-                <strong>DEMO MODE:</strong>
-                This QR code is for testing purposes only.
-                It is NOT connected to the university's actual GCash account.
+                <strong>XENDIT TEST MODE:</strong>
+                Payments use the configured Xendit test account. No live funds are collected.
             </div>
 
-            <p>Scan the QR code using your GCash application.</p>
+            <p>Continue to Xendit's secure invoice checkout to complete your GCash payment.</p>
 
             <div class="qr-container">
                 <div id="gcashQR">
-                    Generating QR Code...
+                    Continue to secure checkout
                 </div>
             </div>
 
@@ -79,9 +80,7 @@
             </div>
 
             <p class="payment-status-note">
-                Please pay the exact amount displayed above.
-                In the actual system, payment confirmation must be
-                verified by the University Cashier.
+                Payment status is updated only after confirmation from Xendit.
             </p>
 
         </section>
@@ -94,10 +93,11 @@
             </a>
 
             <a href="payment-receipt.html" id="confirmPayment" class="pay-button">
-                Confirm Payment
+                Pay with GCash
             </a>
 
         </div>
+        <p id="paymentError" class="payment-status-note" role="alert" hidden></p>
 
     </main>
 
@@ -109,9 +109,7 @@
         </p>
     </footer>
 
-    <!-- QR Code Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
+    <script src="../js/api-client.js"></script>
     <script src="../js/payment-store.js"></script>
     <script src="../js/payment.js"></script>
     <script src="../js/student-session.js"></script>

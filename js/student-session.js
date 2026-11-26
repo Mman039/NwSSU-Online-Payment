@@ -1,59 +1,50 @@
+// Checks the student's session before protected pages are used, then adds
+// account and logout controls to the page header.
+document.addEventListener("DOMContentLoaded", async function() {
+    try {
+        const response = await Api.request("/api/auth/me");
+        const isReceiptViewer = window.location.pathname.endsWith(
+            "/student.html/payment-receipt.html"
+        ) && ["admin", "admin2"].includes(response.user.role);
+        if (response.user.role !== "student" && !isReceiptViewer) {
+            window.location.replace("../login.html");
+            return;
+        }
 
-document.addEventListener("DOMContentLoaded", function() {
+        const nav = document.querySelector(".navbar nav");
+        if (!nav || nav.querySelector(".logout-button")) return;
 
-    // CHECK IF THE STUDENT IS LOGGED IN
-    const username = sessionStorage.getItem("studentUsername");
-
-    if (!username) {
-        window.location.replace("../login.html");
-        return;
-    }
-
-    // GET THE NAVIGATION BAR
-    const nav = document.querySelector(".navbar nav");
-
-    if (!nav) {
-        return;
-    }
-
-    // PREVENT ADDING MULTIPLE LOGOUT BUTTONS
-    if (nav.querySelector(".logout-button")) {
-        return;
-    }
-
-    // CREATE LOGOUT BUTTON
-    const logoutButton = document.createElement("button");
-
-    logoutButton.type = "button";
-    logoutButton.className = "logout-button";
-    logoutButton.textContent = "Log out";
-
-    // LOG OUT FUNCTION
-    logoutButton.addEventListener("click", function() {
-
-        sessionStorage.removeItem("studentUsername");
-        sessionStorage.removeItem("paymentCart");
-        sessionStorage.removeItem("paymentReceipt");
-        sessionStorage.removeItem("paymentTransactions");
-        sessionStorage.removeItem("studentProfile");
-        sessionStorage.removeItem("selectedReceiptId");
-
-        window.location.replace("../login.html");
-    });
-
-    nav.appendChild(logoutButton);
-
-    // KEEP THE ACTIVE NAVIGATION LINK VISIBLE ON SMALL SCREENS
-    const activeLink = nav.querySelector("a.active");
-
-    if (activeLink) {
-        requestAnimationFrame(function() {
-
-            const offset = activeLink.getBoundingClientRect().left -
-                nav.getBoundingClientRect().left + nav.scrollLeft;
-
-            nav.scrollLeft = Math.max(0, offset - 8);
+        const logoutButton = document.createElement("button");
+        logoutButton.type = "button";
+        logoutButton.className = "logout-button";
+        logoutButton.textContent = "Log out";
+        logoutButton.addEventListener("click", async function() {
+            logoutButton.disabled = true;
+            try {
+                await Api.request("/api/auth/logout", { method: "POST", body: {} });
+                sessionStorage.removeItem("paymentCart");
+                window.location.replace("../login.html");
+            } catch (error) {
+                logoutButton.disabled = false;
+                window.alert(error.message);
+            }
         });
-    }
+        nav.appendChild(logoutButton);
 
+        const activeLink = nav.querySelector("a.active");
+        if (activeLink) {
+            requestAnimationFrame(function() {
+                const offset = activeLink.getBoundingClientRect().left -
+                    nav.getBoundingClientRect().left + nav.scrollLeft;
+                nav.scrollLeft = Math.max(0, offset - 8);
+            });
+        }
+    } catch (error) {
+        if (error.message.includes("sign in") || error.message.includes("session has expired")) {
+            window.location.replace("../login.html");
+            return;
+        }
+        console.error("Could not verify student session:", error);
+        window.alert("Unable to validate your account. Make sure the payment server is running.");
+    }
 });

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<!-- Displays the signed-in student's read-only profile information. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,40 +42,42 @@
 
                 <div class="detail-group">
                     <label>Full Name:</label>
-                    <p>Jeolee Ong</p>
+                    <p data-student-field="fullName">Loading profile...</p>
                 </div>
 
                 <div class="detail-group">
                     <label>Student Number:</label>
-                    <p>2024-234-1</p>
+                    <p data-student-field="studentNo">Loading...</p>
                 </div>
 
                 <div class="detail-group">
                     <label>Email Address:</label>
-                    <p>jeolee.ong@gmail.com</p>
+                    <p data-student-field="email">Loading...</p>
                 </div>
 
                 <div class="detail-group">
                     <label>Address:</label>
-                    <p>Calbayog City, Samar</p>
+                    <p data-student-field="address">Loading...</p>
                 </div>
 
                 <div class="detail-group">
                     <label>Contact Number:</label>
-                    <p>09282030973</p>
+                    <p data-student-field="contactNo">Loading...</p>
                 </div>
 
                 <div class="detail-group">
                     <label>Course:</label>
-                    <p>Bachelor of Science in Computer Science</p>
+                    <p data-student-field="courseProgram">Loading...</p>
                 </div>
 
                 <div class="detail-group">
                     <label>Year Level:</label>
-                    <p>3rd Year</p>
+                    <p data-student-field="yearLevel">Loading...</p>
                 </div>
 
             </div>
+
+            <p id="profileMessage" role="status" aria-live="polite"></p>
 
         </section>
 
@@ -85,6 +88,8 @@
         © 2026 Northwest Samar State University | Online Payment System
     </footer>
 
+    <script src="../js/api-client.js"></script>
+    <script src="../js/student-profile-data.js"></script>
     <script src="../js/student-session.js"></script>
 
 </body>

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Staff receipt page. It fetches the transaction from the server and
+     displays the confirmed payment and item details. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,14 +43,14 @@
         <section class="receipt-card">
 
             <div class="receipt-status">
-                <h2>Demo Checkout Complete</h2>
-                <p>No real payment was processed.</p>
+                <h2>Checking payment status</h2>
+                <p>Confirming this transaction with Xendit.</p>
             </div>
 
             <div class="receipt-details">
 
                 <div class="detail-row">
-                    <span>Staff Account</span>
+                    <span>Account</span>
                     <strong id="staffName"></strong>
                 </div>
 
@@ -60,6 +62,14 @@
                 <div class="detail-row">
                     <span>Transaction ID</span>
                     <strong id="transactionId"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Official Receipt No.</span>
+                    <strong id="orNumber"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Receipt No.</span>
+                    <strong id="receiptNumber"></strong>
                 </div>
 
                 <div class="divider"></div>
@@ -87,7 +97,7 @@
             </div>
 
             <p class="receipt-note">
-                Keep this demo record for reference; it is not proof of a processed payment.
+                This receipt reflects the payment status recorded by the system and Xendit.
             </p>
 
         </section>
@@ -105,6 +115,7 @@
         <p>© 2026 Northwest Samar State University | Online Payment System</p>
     </footer>
 
+    <script src="../js/api-client.js"></script>
     <script src="../js/staff-payment-store.js"></script>
     <script src="../js/staff-receipt.js"></script>
     <script src="../js/staff-session.js"></script>

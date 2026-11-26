@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<!-- Student receipt page. It asks the server to verify pending Xendit
+     payments and then displays the saved receipt details. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,8 +42,8 @@
         <section class="receipt-card">
 
             <div class="receipt-status">
-                <h2>Demo Checkout Complete</h2>
-                <p>No real payment was processed.</p>
+                <h2>Checking payment status</h2>
+                <p>Confirming this transaction with Xendit.</p>
             </div>
 
             <div class="receipt-details">
@@ -49,6 +51,10 @@
                 <div class="detail-row">
                     <span>Student Account</span>
                     <strong id="studentName"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Student ID</span>
+                    <strong id="studentId"></strong>
                 </div>
 
                 <div class="detail-row">
@@ -59,6 +65,14 @@
                 <div class="detail-row">
                     <span>Transaction ID</span>
                     <strong id="transactionId"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Official Receipt No.</span>
+                    <strong id="orNumber"></strong>
+                </div>
+                <div class="detail-row">
+                    <span>Receipt No.</span>
+                    <strong id="receiptNumber"></strong>
                 </div>
                 <div class="divider"></div>
 
@@ -87,13 +101,13 @@
             </div>
 
             <p class="receipt-note">
-                Keep this demo record for reference; it is not proof of a processed payment.
+                This receipt reflects the payment status recorded by the system and Xendit.
             </p>
 
         </section>
 
         <div class="receipt-actions">
-            <button type="button" class="download-button">
+            <button type="button" class="download-button" id="printButton">
                 Print / Save Receipt
             </button>
         </div>
@@ -105,6 +119,7 @@
         <p>© 2026 Northwest Samar State University | Online Payment System</p>
     </footer>
 
+    <script src="../js/api-client.js"></script>
     <script src="../js/payment-store.js"></script>
     <script src="../js/payment-receipt.js"></script>
     <script src="../js/student-session.js"></script>

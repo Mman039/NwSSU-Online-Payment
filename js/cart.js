@@ -1,4 +1,6 @@
 
+// Displays the student's saved cart, recalculates the visible total, and
+// sends the student to payment when the cart contains valid items.
 document.addEventListener("DOMContentLoaded", function() {
 
     const cartList = document.getElementById("cartList");

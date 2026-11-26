@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<!-- Admin 2 page for reviewing paid purchases and marking items as claimed.
+     The page uses the dashboard script and shared session check below. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +13,7 @@
     <link rel="stylesheet" href="../css/theme.css">
 </head>
 
-<body>
+<body data-required-role="admin2">
 
     <!-- HEADER -->
     <header class="navbar">
@@ -314,8 +316,9 @@
         © 2026 Northwest Samar State University | Online Payment System
     </footer>
 
+    <script src="../js/api-client.js"></script>
     <script src="../js/admin2.js"></script>
-    <script src="../js/admin-session.js"></script>
+    <script src="../js/role-session.js"></script>
 
 </body>
 </html>

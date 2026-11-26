@@ -1,3 +1,5 @@
+/* Styles the public welcome page and its login/dashboard entry points.
+   The background image and responsive rules are part of this page's layout. */
 * {
     margin: 0;
     padding: 0;
@@ -428,4 +430,3 @@ footer {
         font-size: 22px;
     }
 }
-

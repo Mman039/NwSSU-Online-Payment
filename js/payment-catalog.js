@@ -1,4 +1,6 @@
 
+// Builds the student catalog interactions after the page loads. Category
+// controls filter products, while add buttons update the saved cart.
 // WAIT FOR THE PAGE TO LOAD
 document.addEventListener("DOMContentLoaded", function() {
 

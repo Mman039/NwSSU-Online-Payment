@@ -1,3 +1,5 @@
+// Connects the staff catalog's category buttons and product cards to the
+// staff cart, so selected items can be reviewed before payment.
 document.addEventListener("DOMContentLoaded", function() {
 
     // CATEGORY BUTTONS & PRODUCT LISTS

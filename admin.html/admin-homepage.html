@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Main administrator workspace for transactions, notifications, budget
+     requests, and cash advances. Scripts load the related data from the API. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +10,14 @@
 
     <link rel="stylesheet" href="../css/admin-homepage.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <script src="../js/api-client.js" defer></script>
     <script src="../js/admin-homepage.js" defer></script>
+    <script src="../js/transaction-data.js" defer></script>
+    <script src="../js/admin-data.js" defer></script>
+    <script src="../js/role-session.js" defer></script>
 </head>
 
-<body>
+<body data-required-role="admin">
 
     <!-- HEADER -->
     <header class="navbar">
@@ -79,6 +85,10 @@
                 Transaction Record
             </button>
 
+            <a class="sidebar-link" href="student-management.html" style="text-decoration: none">
+                Student Profiles and Fees
+            </a>
+
             <button class="sidebar-link" data-section="cashAdvanceReturn">
                 Cash Advance Return Record
             </button>
@@ -104,19 +114,19 @@
 
                     <div class="summary-card">
                         <p>Students Paid Online</p>
-                        <h3>4</h3>
+                        <h3 data-metric="student-count">4</h3>
                         <small>Total students who made online payments</small>
                     </div>
 
                     <div class="summary-card">
                         <p>Transaction Records</p>
-                        <h3>4</h3>
+                        <h3 data-metric="transaction-count">4</h3>
                         <small>Total recorded payment transactions</small>
                     </div>
 
                     <div class="summary-card">
                         <p>Receipts Generated</p>
-                        <h3>4</h3>
+                        <h3 data-metric="receipt-count">4</h3>
                         <small>Total payment receipts issued</small>
                     </div>
 
@@ -265,13 +275,14 @@
                     <input
                         type="text"
                         id="transactionSearch"
-                        placeholder="Search student name or OR number..."
+                        placeholder="Search student name, ID, program, or OR number..."
                     >
 
                     <select id="statusFilter">
                         <option value="all">All Claiming Status</option>
                         <option value="pending">Pending</option>
                         <option value="claimed">Claimed</option>
+                        <option value="not-required">Not required</option>
                     </select>
 
                 </div>
@@ -286,6 +297,7 @@
                                 <th>OR Number</th>
                                 <th>Student Name</th>
                                 <th>Student Number</th>
+                                <th>Program</th>
                                 <th>Purchased Items</th>
                                 <th>Total Amount</th>
                                 <th>Claiming Status</th>

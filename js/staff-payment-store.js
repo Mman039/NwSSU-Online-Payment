@@ -1,4 +1,6 @@
 (function() {
+    // Keeps staff cart choices in this browser and provides helpers used by
+    // the catalog, cart, payment, and receipt pages.
 
     // Staff products (ids are used by the catalog buttons)
     const products = [

@@ -1,4 +1,6 @@
 
+/* Styles the main administrator workspace. These rules cover navigation,
+   summary panels, transaction lists, notifications, and responsive layouts. */
 :root {
     --navy: #163D70;
     --green: #168044;

@@ -1,4 +1,6 @@
 
+/* Styles the payment review page shared by students and staff. It controls
+   the order summary, GCash instructions, status message, and action buttons. */
 :root {
     --navy: #000000;
     --green: #168044;
