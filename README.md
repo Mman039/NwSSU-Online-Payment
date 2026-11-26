@@ -1,5 +1,47 @@
 # NWSSU Online Payment System
 
+## Simple folder guide
+
+- `index.html` and `login.html` are the public landing and sign-in pages.
+- `css/` contains every page's appearance rules. `theme.css` holds shared colors,
+  fonts, button styles, and other visual settings used across the system.
+- `js/` contains browser-side logic. Session files protect role pages, API files
+  send requests to the server, and cart/payment files manage student and staff purchases.
+- `student.html/` contains pages for students. These pages show catalogs, carts,
+  payment receipts, assessments, profile details, and transaction history.
+- `staff.html/` contains pages for staff members. Staff can buy catalog items,
+  submit requests, track claims, and view receipts.
+- `admin.html/` contains the main administrator dashboard and student management tools.
+- `admin2.html/` contains the secondary administrator and claim-management page.
+- `server/` contains the Node.js and Express application. `index.js` starts the
+  server and defines the API, `catalog.js` holds trusted item prices,
+  `security.js` handles password and session protection, and `schema.sql`
+  describes the PostgreSQL database.
+- `server/migrations/` contains numbered database upgrade scripts. The server
+  runs these scripts safely when the application starts.
+- `photos/` contains images used in the page headers and backgrounds.
+- `uploads/` stores staff attachment files. PostgreSQL stores the file names and
+  request links; users cannot open these files through public static URLs.
+
+## How a payment works
+
+1. The browser asks the server for a product catalog.
+2. The server checks the submitted item IDs and quantities against its trusted
+   database/catalog prices.
+3. The server creates a purchase and asks Xendit for a payment checkout.
+4. Xendit tells the server that a payment succeeded through a verified webhook,
+   or the server verifies the invoice when the customer returns.
+5. The server saves the paid status, creates an official receipt number and
+   OR number, and updates linked student assessments when needed.
+
+## How role sign-in works
+
+The browser sends the entered identifier and password to `/api/auth/login`.
+The server verifies the password, creates an encoded random session cookie,
+stores only a hash of that session value in PostgreSQL, and returns the user's role.
+Each role page loads a role-session script that asks the server whether the current
+browser session is still valid. An expired or wrong-role session is sent back to login.
+
 ## Run locally 
 
 This application needs a Node.js server and a PostgreSQL database. Do not open the HTML files with `file://`.

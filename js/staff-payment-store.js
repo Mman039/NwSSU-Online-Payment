@@ -1,3 +1,5 @@
+// Stores staff cart and payment information in the browser.
+// Read this file from top to bottom: setup variables, page event handlers, then server calls.
 (function() {
     // Keeps staff cart choices in this browser and provides helpers used by
     // the catalog, cart, payment, and receipt pages.

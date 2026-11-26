@@ -365,6 +365,9 @@ async function synchronizeCatalog() {
 }
 
 app.post(
+    // XENDIT WEBHOOK
+    // This route receives payment events from Xendit. It verifies the private
+    // callback token and marks an order paid only for a trusted, successful event.
     "/api/xendit/webhook",
     express.raw({ type: "application/json", limit: "100kb" }),
     asyncRoute(async (req, res) => {
@@ -1005,6 +1008,10 @@ app.post("/api/auth/logout", requireJsonAndSameOrigin, authenticate, asyncRoute(
     return res.json({ success: true });
 }));
 
+// TRANSACTION API
+// Students see only their own purchases. Staff and administrator roles receive
+// the broader view allowed by their account. Receipt and claim details are
+// loaded together so the browser receives one complete transaction object.
 app.get("/api/transactions", authenticate, asyncRoute(async (req, res) => {
     const filter = req.user.role === "student" ? "WHERE p.user_id = $1" : "";
     const parameters = req.user.role === "student" ? [req.user.id] : [];
@@ -1092,6 +1099,9 @@ app.post(
 );
 
 app.post(
+    // CHECKOUT SESSION
+    // This route rebuilds the order from server-owned catalog values, creates
+    // the database purchase, then asks Xendit to create a GCash-only invoice.
     "/api/checkout-sessions",
     authenticate,
     allowRoles("student", "staff"),
@@ -1397,6 +1407,9 @@ async function removeUploadedFiles(files) {
 }
 
 app.post(
+    // BUDGET REQUESTS
+    // Staff submit a request and optional PDF/JPG/PNG attachments. The server
+    // saves the files locally, stores their database metadata, and notifies admins.
     "/api/budget-requests",
     authenticate,
     allowRoles("staff"),
